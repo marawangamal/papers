@@ -5,18 +5,17 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
   const search = searchParams.get("search") || undefined;
+  const author = searchParams.get("author")?.trim() || undefined;
   const page = searchParams.get("page") || undefined;
   const venueAbbrevs = searchParams.getAll("venue") || [];
   const yearMin = searchParams.get("year_min") || undefined;
   const yearMax = searchParams.get("year_max") || undefined;
   const hasCode = searchParams.get("has_code") === "true";
 
-  // Log the search parameters, useful for debugging
-  // console.log("Search params:", { search, venueAbbrevs, page, yearMin, yearMax, hasCode });
-
   const params = {
     venue_abbrevs: venueAbbrevs,
     search,
+    author,
     page,
     year_min: yearMin,
     year_max: yearMax,
