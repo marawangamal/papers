@@ -3,6 +3,8 @@
 import { Tables, TablesInsert } from "@/types/database.types";
 import { createClient } from "@/utils/supabase/server";
 import { unstable_cache } from "next/cache";
+import { authorArrayLiteral } from "../../../supabase/functions/_shared/author";
+
 const PER_PAGE = 50;
 
 // utils/supabase-server.ts
@@ -41,6 +43,7 @@ export async function getTrendingPapers() {
 export type PaperSearchParams = {
   venue_abbrevs: string[]; // abbrev column
   search?: string;
+  author?: string;
   page?: string;
   year_min?: string;
   year_max?: string;
@@ -48,15 +51,13 @@ export type PaperSearchParams = {
 };
 
 export async function getMatchingPapers(
-  { search, page, venue_abbrevs, year_max, year_min, has_code }:
+  { search, author, page, venue_abbrevs, year_max, year_min, has_code }:
     PaperSearchParams,
 ) {
   const supabase = await createClient();
-  const key = `papers/${page || 1}/${search || "__none__"}/${
-    venue_abbrevs?.join(",") || "__none__"
-  }/${year_min || "__none__"}/${year_max || "__none__"}/${
-    has_code || "__none__"
-  }`;
+  const key = JSON.stringify({
+    search, author, page, venue_abbrevs, year_min, year_max, has_code,
+  });
   return unstable_cache(
     async () => {
       const pageInt = parseInt(page || "1", 10);
@@ -65,6 +66,9 @@ export async function getMatchingPapers(
           (pageInt - 1) * PER_PAGE,
           pageInt * PER_PAGE - 1,
         );
+        if (author) {
+          query = query.contains("authors", authorArrayLiteral(author));
+        }
         if (venue_abbrevs && venue_abbrevs.length > 0) {
           query = query.in("abbrev", venue_abbrevs);
         }
@@ -90,7 +94,8 @@ export async function getMatchingPapers(
         "search",
         {
           body: {
-            search: search || "",
+            search,
+            author,
             page: page || "1",
             per_page: PER_PAGE,
             venue_abbrevs,
@@ -105,13 +110,11 @@ export async function getMatchingPapers(
       }
       // Log to search_logs table
       await supabase.from("search_logs").insert({
-        search_query: JSON.stringify({ search, page, venue_abbrevs }),
+        search_query: JSON.stringify({ search, author, page, venue_abbrevs }),
       });
       return data?.result as Tables<"vw_final_papers">[] || [];
     },
-    [
-      key,
-    ],
+    ["papers", key],
     {
       revalidate: 300, // 5 minutes in seconds
       tags: [`papers`],

@@ -5,6 +5,7 @@
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { authorArrayLiteral } from "../_shared/author.ts";
 import { Database } from "../_shared/database.types.ts";
 
 const supabase = createClient<Database>(
@@ -16,16 +17,17 @@ const model = new Supabase.ai.Session("gte-small");
 
 type SearchParams = {
   search: string;
+  author?: string;
   page: number;
   per_page: number;
   venue_abbrevs?: string[];
   year_min?: number;
   year_max?: number;
-  has_code?: boolean; // Add new parameter
+  has_code?: boolean;
 };
 
 Deno.serve(async (req) => {
-  const { search, venue_abbrevs, year_min, year_max, page, per_page, has_code }:
+  const { search, author, venue_abbrevs, year_min, year_max, page, per_page, has_code }:
     SearchParams = await req.json();
 
   if (!search) return new Response("Please provide a search param!");
@@ -37,12 +39,14 @@ Deno.serve(async (req) => {
   });
 
   // Query embeddings.
-  let query = supabase
-    .rpc("query_embeddings", {
-      embedding: JSON.stringify(embedding),
-      match_threshold: 0.8,
-    })
-    .select("*");
+  let query = supabase.rpc("query_embeddings", {
+    embedding: JSON.stringify(embedding),
+    match_threshold: 0.8,
+  });
+
+  if (author) {
+    query = query.contains("authors", authorArrayLiteral(author));
+  }
 
   // Apply venue filter if provided
   if (venue_abbrevs && venue_abbrevs.length > 0) {
@@ -62,10 +66,10 @@ Deno.serve(async (req) => {
   }
 
   // Apply pagination
-  query = query
-    .range((page - 1) * per_page, page * per_page - 1);
-
-  const { data: result, error } = await query;
+  const { data: result, error } = await query.range(
+    (page - 1) * per_page,
+    page * per_page - 1,
+  );
 
   if (error) {
     return Response.json(error);

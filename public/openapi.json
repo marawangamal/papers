@@ -51,6 +51,14 @@
             "example": 1
           },
           {
+            "name": "author",
+            "in": "query",
+            "required": false,
+            "description": "Match one full name anywhere in the authors array. Matching is exact and case-sensitive. Surrounding whitespace is trimmed and blank values are ignored.",
+            "schema": { "type": "string" },
+            "example": "Yoshua Bengio"
+          },
+          {
             "name": "venue",
             "in": "query",
             "required": false,

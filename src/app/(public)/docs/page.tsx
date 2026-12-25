@@ -30,6 +30,11 @@ const PAPER_PARAMS: [string, string, string][] = [
   ],
   ["page", "integer", "1-based page number. 50 results per page. Defaults to 1."],
   [
+    "author",
+    "string",
+    "Match one full name anywhere in the authors list. Use the exact spelling and capitalization, e.g. ?author=Yoshua+Bengio",
+  ],
+  [
     "venue",
     "string (repeatable)",
     "Venue abbreviation. Repeat the parameter for several venues: ?venue=NeurIPS&venue=ICML",
