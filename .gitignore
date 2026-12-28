@@ -46,3 +46,7 @@ neurips_data
 __pycache__
 *.pyc
 dumps
+
+# Generated PDF.js reader assets and local experiments
+/public/reader/
+/.cache/reader/

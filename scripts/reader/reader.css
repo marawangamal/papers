@@ -1,0 +1,178 @@
+:root {
+  color-scheme: dark;
+  --toolbar-height: 54px;
+  --toolbar-bg-color: #303134;
+  --body-bg-color: #333538;
+  --sidebar-bg-color: #292a2d;
+}
+#editorModeButtons,
+#editorModeSeparator,
+#secondaryOpenFile {
+  display: none !important;
+}
+#toolbarViewerRight {
+  gap: 8px;
+  padding-right: 10px;
+}
+#toolbarContainer {
+  box-shadow: 0 1px 6px #0005;
+}
+.readerTitle,
+.readerField,
+#readerStatus {
+  font:
+    500 13px system-ui,
+    sans-serif;
+  color: #f1f3f4;
+}
+.readerTitle {
+  margin: 0 16px 0 10px;
+  text-decoration: none;
+}
+.readerTitle:hover {
+  text-decoration: underline;
+}
+.readerField {
+  display: flex;
+  align-items: center;
+  background: #414348;
+  border: 1px solid #56585d;
+  border-radius: 8px;
+  padding: 0 8px;
+  height: 32px;
+}
+.readerField:focus-within {
+  outline: 2px solid #8ab4f8;
+}
+.readerField span {
+  font-size: 16px;
+  color: #adcfff;
+  margin-right: 5px;
+}
+.readerField select {
+  color: inherit;
+  background: transparent;
+  border: none;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+#readerStatus {
+  position: fixed;
+  top: 68px;
+  right: 18px;
+  background: #232427;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+@media screen {
+  [data-theme="sepia"] .canvasWrapper {
+    filter: sepia(0.34);
+  }
+  [data-theme="dark"] .canvasWrapper {
+    filter: invert(0.91) hue-rotate(180deg);
+  }
+}
+@media (max-width: 1420px) {
+  .readerTitle {
+    display: none;
+  }
+  #toolbarViewerRight {
+    gap: 4px;
+    padding-right: 2px;
+  }
+}
+@media (max-width: 1230px) {
+  :root {
+    --toolbar-height: 94px;
+  }
+  .fontField select {
+    max-width: min(43vw, calc(100vw - 210px));
+  }
+  #toolbarViewer {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-content: space-evenly;
+  }
+  #toolbarViewerRight {
+    width: 100%;
+    justify-content: center;
+  }
+  #toolbarViewerLeft,
+  #toolbarViewerMiddle,
+  #toolbarViewerRight {
+    height: 40px;
+  }
+}
+:root[data-theme="dim"] {
+  --body-bg-color: #1e2127;
+}
+.readerBack {
+  color: #fff;
+  font: 22px system-ui;
+  text-decoration: none;
+  padding: 0 6px;
+}
+#readerStatus a {
+  color: #adcfff;
+}
+#viewerContainer.verticalOnly {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+:is(#readerScrollLock, #readerCenter) {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  margin-inline: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #d7d9dc;
+  cursor: pointer;
+}
+:is(#readerScrollLock, #readerCenter):hover {
+  background: #ffffff15;
+}
+:is(#readerScrollLock, #readerCenter):focus-visible {
+  outline: 2px solid #8ab4f8;
+}
+#readerScrollLock[aria-pressed="true"] {
+  color: #c2ddff;
+  background: #344d70;
+  border-color: #8ab4f8;
+}
+#readerScrollLock[aria-pressed="false"] .shackle {
+  stroke-dasharray: 11 6;
+}
+
+@media (max-width: 420px) {
+  .fontField span,
+  #previous,
+  #next {
+    display: none;
+  }
+  :is(#readerScrollLock, #readerCenter) {
+    margin-inline: 0;
+  }
+  #toolbarViewerLeft {
+    margin-inline-start: 0 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #mainContainer {
+    min-width: 0;
+  }
+  #toolbarViewerMiddle :is(#readerScrollLock, #readerCenter) {
+    width: 28px;
+  }
+  #toolbarViewerLeft .readerBack {
+    padding: 0;
+  }
+  #toolbarViewerLeft #numPages {
+    display: none;
+  }
+}
