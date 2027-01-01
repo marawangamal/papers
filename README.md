@@ -17,7 +17,19 @@
 - [x] NeurIPS ([scraper](scripts/scrape_miniconf.py))
 - [x] ICML ([scraper](scripts/scrape_miniconf.py))
 - [x] ICLR ([scraper](scripts/scrape_miniconf.py))
+- [x] COLM ([scraper](scripts/scrape_colm.py), [proceedings](https://proceedings.colm.cc/))
 - [x] AISTATS, COLT, CoRL, ICGI, PGM ([scraper](scripts/scrape_pmlr.py))
+
+### Export COLM papers
+
+Run from the repository root to export all published main conference years (2024, 2025, and 2026) to `dumps/colm/venues.csv` and `dumps/colm/papers.csv`.
+
+```bash
+python -m pip install beautifulsoup4 playwright requests tqdm
+python scripts/scrape_colm.py
+```
+
+The scraper checks the proceedings index for new years and skips years already exported. Use `--years 2025 2026` to select years or `--output-dir dumps/colm-fresh` to start a new export.
 
 ## Features
 
